@@ -1,5 +1,5 @@
 /* 보안 규칙 테스트 (에뮬레이터 전용)
-   1) npm run emulators   2) node tools/test-rules.mjs
+   1) npm run emulators (Firestore·Auth·Storage)   2) node tools/test-rules.mjs
    실제 Firebase에는 접속하지 않습니다. 테스트 계정은 에뮬레이터 안에서만 만들어집니다. */
 const P = 'demo-kwasa';
 const AUTH = 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1';
@@ -261,6 +261,44 @@ await expect('관리자가 팝업 설정', 'allow', req('PATCH', 'settings/popup
 await expect('회원이 팝업 설정', 'deny', req('PATCH', 'settings/popup', c.token, { on: true, title: '가짜' }));
 await expect('로그인 없이 팝업 보기', 'allow', req('GET', 'settings/popup', null));
 await expect('로그인 없이 다른 설정 보기', 'deny', req('GET', 'settings/swimItems', null));
+
+console.log('\n[사이트 사진 설정]');
+const photo = (extra = {}) => ({ url: 'https://firebasestorage.googleapis.com/v0/b/x/o/site-photos%2Fa.webp?alt=media', path: 'site-photos/a.webp', fit: 'cover', x: 50, y: 40, ...extra });
+await expect('관리자가 첫 화면 사진 저장', 'allow', req('PATCH', 'settings/sitePhotos', admin.token, { slots: { hero: photo({ height: 80 }) }, updatedBy: admin.uid }));
+await expect('로그인 없이 사이트 사진 설정 보기', 'allow', req('GET', 'settings/sitePhotos', null));
+await expect('회원이 사이트 사진 바꾸기', 'deny', req('PATCH', 'settings/sitePhotos', c.token, { slots: { hero: photo() } }));
+await expect('로그인 없이 사이트 사진 바꾸기', 'deny', req('PATCH', 'settings/sitePhotos', null, { slots: { hero: photo() } }));
+await expect('관리자가 공공교육 사진을 게시 동의 확인 없이 저장', 'deny', req('PATCH', 'settings/sitePhotos', admin.token, { slots: { public1: photo() } }));
+await expect('관리자가 공공교육 사진을 동의 확인 false로 저장', 'deny', req('PATCH', 'settings/sitePhotos', admin.token, { slots: { public2: photo({ consent: false }) } }));
+await expect('관리자가 공공교육 사진을 게시 동의 확인과 함께 저장', 'allow', req('PATCH', 'settings/sitePhotos', admin.token, { slots: { public1: photo({ consent: true }), public3: { ratio: '1:1', fit: 'cover' } } }));
+await expect('관리자가 설정에 허용 안 된 칸 추가', 'deny', req('PATCH', 'settings/sitePhotos', admin.token, { slots: {}, html: '<script>' }));
+await expect('관리자가 사이트 사진 설정 문서 통째로 삭제', 'deny', req('DELETE', 'settings/sitePhotos', admin.token));
+
+console.log('\n[사이트 사진 파일 (Storage)]');
+const ST = 'http://127.0.0.1:9199/v0/b/kwatersafety.firebasestorage.app/o';
+async function st(method, name, token, { type = 'image/webp', size = 1000 } = {}) {
+  const enc = encodeURIComponent(name);
+  const url = method === 'POST' ? `${ST}?name=${enc}` : `${ST}/${enc}${method === 'GET' ? '?alt=media' : ''}`;
+  // 파일 형식(contentType)이 규칙에 전달되도록 Firebase SDK처럼 메타데이터+내용을 함께 보냄(multipart)
+  const B = 'kwsa' + RUN, CRLF = '\r\n';
+  const body = method === 'POST' ? new Blob([
+    '--' + B + CRLF + 'Content-Type: application/json; charset=utf-8' + CRLF + CRLF + JSON.stringify({ name, contentType: type }) + CRLF,
+    '--' + B + CRLF + 'Content-Type: ' + type + CRLF + CRLF, new Uint8Array(size), CRLF + '--' + B + '--']) : undefined;
+  const r = await fetch(url, { method, body, headers: { ...(token ? { Authorization: 'Firebase ' + token } : {}),
+    ...(body ? { 'Content-Type': 'multipart/related; boundary=' + B, 'X-Goog-Upload-Protocol': 'multipart' } : {}) } });
+  return r.status === 204 ? 200 : r.status;   // 삭제 성공은 204
+}
+const pName = `site-photos/hero-${RUN}.webp`;
+await expect('관리자가 사이트 사진 올리기 (WebP)', 'allow', st('POST', pName, admin.token));
+await expect('관리자가 사이트 사진 올리기 (JPEG)', 'allow', st('POST', `site-photos/hero-${RUN}.jpg`, admin.token, { type: 'image/jpeg' }));
+await expect('로그인 없이 사이트 사진 보기', 'allow', st('GET', pName, null));
+await expect('회원이 사이트 사진 올리기', 'deny', st('POST', `site-photos/x-${RUN}.webp`, c.token));
+await expect('로그인 없이 사이트 사진 올리기', 'deny', st('POST', `site-photos/y-${RUN}.webp`, null));
+await expect('관리자가 사진이 아닌 파일 올리기', 'deny', st('POST', `site-photos/z-${RUN}.html`, admin.token, { type: 'text/html' }));
+await expect('관리자가 5MB 넘는 사진 올리기', 'deny', st('POST', `site-photos/big-${RUN}.webp`, admin.token, { size: 5 * 1024 * 1024 + 10 }));
+await expect('회원이 사이트 사진 지우기', 'deny', st('DELETE', pName, c.token));
+await expect('관리자가 사이트 사진 지우기', 'allow', st('DELETE', pName, admin.token));
+await expect('관리자가 site-photos 밖(아무 경로)에 올리기', 'deny', st('POST', `etc/${RUN}.webp`, admin.token));
 
 console.log(`\n결과: 통과 ${pass} / 실패 ${fail}`);
 process.exit(fail ? 1 : 0);

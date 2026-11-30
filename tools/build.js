@@ -170,7 +170,7 @@ P['about.html']=shell(T,`  <section class="page container">
         <p>협회는 특정 자격을 앞세우기보다 수상안전 현장에서 일하는 지도자·구조 인력의 권익 보호와 안전한 활동 환경을 만드는 데 힘씁니다.
           협회가 운영하는 자격과 함께, 다른 기관에서 취득한 수상안전 자격도 동등하게 존중하고 인정합니다.</p>
       </div>
-      <div class="emblem-box"><img src="assets/img/about-main.png" alt="대한수상안전협회 엠블럼"></div>
+      <div class="emblem-box"><img src="assets/img/about-main.png" alt="대한수상안전협회 엠블럼" data-photo="emblem"></div>
     </div>
 
     <div class="rf-sec">
@@ -204,7 +204,7 @@ P['about.html']=shell(T,`  <section class="page container">
 P['greeting.html']=shell(T,`  <section class="page container">
     <div class="greet">
       <aside class="greet-side">
-        <img src="assets/img/about-main.png" alt="대한수상안전협회 엠블럼">
+        <img src="assets/img/about-main.png" alt="대한수상안전협회 엠블럼" data-photo="emblem">
         <p class="eyebrow">GREETING</p>
         <h2>안전한 물가,<br>함께 만들어 가겠습니다</h2>
       </aside>
@@ -323,16 +323,16 @@ P['activities-public.html']=shell(T,`  <section class="page container">
     <div class="rf-sec">
       <div class="rf-head center"><p class="eyebrow">GALLERY</p><h2>활동 현장</h2></div>
       <div class="photo-grid">
-        <figure class="photo-slot"><div class="ph">${ic('image')}협회 사진 넣을 자리<br>(이동형 수영장 설치·교육 현장)</div><figcaption>이동형 생존수영 교실</figcaption></figure>
-        <figure class="photo-slot"><div class="ph">${ic('image')}협회 사진 넣을 자리<br>(캠프·교실 행사 현장)</div><figcaption>생존수영캠프(교실) 운영</figcaption></figure>
-        <figure class="photo-slot"><div class="ph">${ic('image')}협회 사진 넣을 자리<br>(누워뜨기 연습기구 사용 모습)</div><figcaption>누워뜨기 연습기구 개발·보급</figcaption></figure>
+        <figure class="photo-slot"><div class="ph" data-photo="public1"><span class="ph-empty">${ic('image')}협회 사진 넣을 자리<br>(이동형 수영장 설치·교육 현장)</span></div><figcaption>이동형 생존수영 교실</figcaption></figure>
+        <figure class="photo-slot"><div class="ph" data-photo="public2"><span class="ph-empty">${ic('image')}협회 사진 넣을 자리<br>(캠프·교실 행사 현장)</span></div><figcaption>생존수영캠프(교실) 운영</figcaption></figure>
+        <figure class="photo-slot"><div class="ph" data-photo="public3"><span class="ph-empty">${ic('image')}협회 사진 넣을 자리<br>(누워뜨기 연습기구 사용 모습)</span></div><figcaption>누워뜨기 연습기구 개발·보급</figcaption></figure>
       </div>
     </div>
   </section>`);
 
 P['activities-certify.html']=shell(T,`  <section class="page container">
-    <div class="certify">
-      <img src="assets/img/act-certify.png" alt="생존수영 능력 인증서">
+    <div class="certify" data-photo-box>
+      <img src="assets/img/act-certify.png" alt="생존수영 능력 인증서" data-photo="certify">
       <div>
         <p>대한수상안전협회는 생존수영 교육 참여 학생의 적극적인 참여를 유도하고 동기부여를 고취시키기 위해
           <strong>우수한 성적으로 교육을 이수한 학생을 대상으로 생존수영 능력 인증서를 발급</strong>하고 있습니다.</p>
@@ -528,8 +528,8 @@ P['post.html']=shell(T,`  <section class="page container">
 P['partners.html']=shell(T,`  <section class="page container">
     <p class="page-lead">대한수상안전협회는 수상안전과 생존수영 분야의<br>여러 기관·기업과 협력하고 있습니다.</p>
     <div class="partner-grid">
-      <div class="row"><img src="assets/img/partner1.png" alt="협력기관"><img src="assets/img/partner2.png" alt="협력기관"></div>
-      <div class="row"><img src="assets/img/partner3.png" alt="협력기관"><img src="assets/img/partner4.png" alt="협력기관"></div>
+      <div class="row"><img src="assets/img/partner1.png" alt="협력기관" data-photo="partner1"><img src="assets/img/partner2.png" alt="협력기관" data-photo="partner2"></div>
+      <div class="row"><img src="assets/img/partner3.png" alt="협력기관" data-photo="partner3"><img src="assets/img/partner4.png" alt="협력기관" data-photo="partner4"></div>
     </div>
   </section>`);
 

@@ -151,9 +151,20 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
     // 설정 (새 수업의 기본 평가 항목, 첫 화면 팝업 등). 팝업은 로그인 없이도 보여야 해서 공개
+    // 사이트 사진(sitePhotos): 모든 방문자가 읽어 화면에 적용, 관리자만 바꿈.
+    // 학생 얼굴이 나올 수 있는 공공교육 사진 칸(public1~3)은 '얼굴 식별 불가 또는 게시 동의' 확인(consent) 없이는 사진을 넣을 수 없음
+    function photoSlotOk(slots, k) {
+      let s = slots.get(k, {});
+      return s is map && (s.get('url', '') == '' || s.get('consent', false) == true);
+    }
+    function validSitePhotos() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['slots', 'updatedAt', 'updatedBy']) && d.get('slots', {}) is map
+        && photoSlotOk(d.get('slots', {}), 'public1') && photoSlotOk(d.get('slots', {}), 'public2') && photoSlotOk(d.get('slots', {}), 'public3');
+    }
     match /settings/{id} {
-      allow read: if signedIn() || id == 'popup';
-      allow write: if isAdmin();
+      allow read: if signedIn() || id == 'popup' || id == 'sitePhotos';
+      allow write: if isAdmin() && (id != 'sitePhotos' || (request.resource != null && validSitePhotos()));
     }
 
     // 간편 로그인 연결 (네이버 고유ID → 회원 계정): 서버 함수만 만듦. 본인은 보기와 탈퇴 시 삭제만

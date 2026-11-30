@@ -24,6 +24,12 @@ service firebase.storage {
       allow delete: if isAdmin();
       allow create, update: if isAdmin() && request.resource.size < 5 * 1024 * 1024 && request.resource.contentType.matches('image/.*');
     }
+    // 사이트 사진(관리자 > 사이트 사진): 누구나 보기, 관리자만 올리고 지움. 웹용으로 줄인 사진만(5MB 미만, WebP·JPEG·PNG)
+    match /site-photos/{fileName} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin() && request.resource.size < 5 * 1024 * 1024 && request.resource.contentType.matches('image/(webp|jpeg|png)');
+    }
     match /{path=**} {
       allow read, write: if false;
     }

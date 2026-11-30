@@ -6,6 +6,7 @@ import { tabEdu } from './admin-edu.js';
 import { tabQual } from './admin-qual.js';
 import { tabNotice } from './admin-notice.js';
 import { tabLibrary } from './admin-library.js';
+import { tabPhotos } from './admin-photos.js';
 import { tabSwim } from './admin-swim.js';
 import { notify } from '../notify.js';
 import { EXTRA_TYPES } from '../survey.js';
@@ -28,7 +29,7 @@ async function init() {
       'Firebase 콘솔 &gt; Firestore 에서 <b>admins</b> 컬렉션에 위 UID로 문서를 만들면 관리자가 됩니다.</small></div>';
     return;
   }
-  const tabs = { dash: () => tabDashboard(tab(), openTab), apps: tabApps, membership: () => tabMembership(tab()), programs: tabPrograms, online: () => tabOnline(tab()), edu: () => tabEdu(tab()), qual: () => tabQual(tab()), swim: () => tabSwim(tab()), members: tabMembers, notice: () => tabNotice(tab()), library: () => tabLibrary(tab()), posts: tabPosts, logs: () => tabLogs(tab()), inquiry: () => tabInquiry(tab()) };
+  const tabs = { dash: () => tabDashboard(tab(), openTab), apps: tabApps, membership: () => tabMembership(tab()), programs: tabPrograms, online: () => tabOnline(tab()), edu: () => tabEdu(tab()), qual: () => tabQual(tab()), swim: () => tabSwim(tab()), members: tabMembers, notice: () => tabNotice(tab()), library: () => tabLibrary(tab()), photos: () => tabPhotos(tab()), posts: tabPosts, logs: () => tabLogs(tab()), inquiry: () => tabInquiry(tab()) };
   const title = id => MENU.flatMap(g => g.items).find(([k]) => k === id)[1];
 
   // 마이페이지와 같은 왼쪽 메뉴 (휴대폰에서는 [메뉴] 버튼으로 펼침). 주소 끝 #아이디 로 바로 열 수 있음 (예: admin.html#qual)
@@ -84,7 +85,7 @@ const MENU = [
   { items: [['dash', '대시보드']] },
   { title: '회원·신청', items: [['apps', '신청 관리'], ['membership', '멤버십'], ['members', '회원 목록'], ['inquiry', '1:1 문의']] },
   { title: '교육·자격', items: [['programs', '교육·자격 과정'], ['edu', '교육 이수'], ['qual', '자격증'], ['swim', '생존수영 인증'], ['online', '온라인 학습']] },
-  { title: '사이트 운영', items: [['posts', '게시판'], ['notice', '알림·메일·팝업'], ['library', '자료실·제휴']] },
+  { title: '사이트 운영', items: [['posts', '게시판'], ['notice', '알림·메일·팝업'], ['library', '자료실·제휴'], ['photos', '사이트 사진']] },
   { title: '기록', items: [['logs', '활동 기록']] }
 ];
 

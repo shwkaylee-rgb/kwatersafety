@@ -184,6 +184,14 @@ export async function refreshNoticeCount() {
   }
   els.forEach(el => { el.textContent = n > 99 ? '99+' : n; el.hidden = !n; });
 }
+// 사이트 사진: 관리자가 바꾼 사진·크기·초점 (common.js의 KWSA_PHOTOS가 화면에 적용하고 다음 방문을 위해 기억)
+// 관리자 화면의 미리보기(#kwsa-photo-preview)에서는 관리자 화면이 직접 적용하므로 읽지 않음
+if (enabled && window.KWSA_PHOTOS && !window.KWSA_PHOTOS.preview) {
+  fs.getDoc(fs.doc(db, 'settings', 'sitePhotos'))
+    .then(d => window.KWSA_PHOTOS.apply((d.exists() && d.data().slots) || {}, { save: true }))
+    .catch(e => console.warn('사이트 사진 설정을 읽지 못했습니다.', e));
+}
+
 document.querySelectorAll('[data-logout]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); logout(); }));
 
 /* ---------- 게시판 ---------- */
