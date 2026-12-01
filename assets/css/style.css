@@ -636,6 +636,7 @@ button.btn-outline { border: 1px solid #ccc; background: #fff; }
   .about-intro, .certify { grid-template-columns: 1fr; gap: 30px; text-align: center; }
   .about-intro img, .certify img { margin: 0 auto; max-width: 260px; }
   .partner-grid .row { grid-template-columns: 1fr; }
+  .partner-grid .row img + img { width: min(100%, calc(60% * var(--ph-scale, 1))); }
   .form-row, .mypage-grid { grid-template-columns: 1fr; }
   .policy-toc ol { columns: 1; }
   .tier-grid, .howto { grid-template-columns: 1fr; }
@@ -800,7 +801,8 @@ button.dash-card { font: inherit; color: inherit; text-align: left; cursor: poin
 .res-list small { font-size: 12.5px; color: #999; }
 .res-cat { font-size: 12px; color: var(--primary); font-weight: 700; }
 .res-lock { flex-shrink: 0; font-size: 13px; color: var(--text-sub); }
-.partner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+/* 마이페이지 제휴 할인 카드 목록 (협력기관 페이지의 .partner-grid와 이름이 겹쳐 그 배치를 덮어쓰던 문제로 이름을 나눔) */
+.partner-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
 .partner-card { border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: grid; gap: 6px; align-content: start; background: #fff; }
 .partner-card header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .partner-card header b { font-size: 17px; }

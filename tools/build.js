@@ -526,7 +526,7 @@ P['post.html']=shell(T,`  <section class="page container">
   extra:`<script>document.body.setAttribute('data-board', new URLSearchParams(location.search).get('board') || 'notice');</script>\n`});
 
 P['partners.html']=shell(T,`  <section class="page container">
-    <p class="page-lead">대한수상안전협회는 수상안전과 생존수영 분야의<br>여러 기관·기업과 협력하고 있습니다.</p>
+    <p class="page-lead">대한수상안전협회는 수상안전과 생존수영 분야의 <br>여러 기관·기업과 협력하고 있습니다.</p>
     <div class="partner-grid">
       <div class="row"><img src="assets/img/partner1.png" alt="협력기관" data-photo="partner1"><img src="assets/img/partner2.png" alt="협력기관" data-photo="partner2"></div>
       <div class="row"><img src="assets/img/partner3.png" alt="협력기관" data-photo="partner3"><img src="assets/img/partner4.png" alt="협력기관" data-photo="partner4"></div>

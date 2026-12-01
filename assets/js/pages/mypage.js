@@ -303,7 +303,7 @@ async function loadPartners() {
     const list = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(p => p.open !== false && (!p.validUntil || p.validUntil >= today)).sort((a, b) => (a.order || 0) - (b.order || 0));
     if (!list.length) { box.innerHTML = '<p class="board-empty">준비 중인 제휴 할인이 곧 열립니다.</p>'; return; }
     box.innerHTML = '<p class="form-help">협회 회원을 위한 제휴처 할인입니다. 할인 코드는 등급에 맞는 회원에게만 보이며, 다른 사람과 나누지 말아 주세요.</p>' +
-      '<div class="partner-grid">' + list.map(p => '<article class="partner-card"><header><b>' + esc(p.name) + '</b>' + levelTag(p.level) + '</header>' +
+      '<div class="partner-cards">' + list.map(p => '<article class="partner-card"><header><b>' + esc(p.name) + '</b>' + levelTag(p.level) + '</header>' +
         (p.category ? '<small>' + esc(p.category) + '</small>' : '') + '<p class="partner-benefit">' + esc(p.benefit) + '</p>' + (p.description ? '<p>' + esc(p.description) + '</p>' : '') +
         '<p class="form-help">' + (p.validUntil ? p.validUntil + '까지' : '상시') + (/^https:\/\//.test(p.link || '') ? ' · <a href="' + esc(p.link) + '" target="_blank" rel="noopener">제휴처 가기</a>' : '') + '</p>' +
         '<div class="partner-code" data-code="' + p.id + '">' + (canAccess(p.level, have) ? '<button type="button" class="btn btn-primary btn-sm" data-show="' + p.id + '">할인 코드 보기</button>' : '🔒 ' + joinLink(p.level)) + '</div></article>').join('') + '</div>';
